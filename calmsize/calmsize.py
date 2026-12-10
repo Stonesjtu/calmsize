@@ -97,30 +97,27 @@ class ByteSize():
     def __eq__(self, other):
         if isinstance(other, str):
             return str(self) == other
-        elif isinstance(other, ByteSize):
-            return self.amount == other.amount
-        else:
-            return type(other)(self.amount) == other
+        if isinstance(other, ByteSize):
+            other = other.num_bytes
+        return self.num_bytes == other
 
     def __lt__(self, other):
         if isinstance(other, str):
             raise NotImplementedError(
                 'Comparison between string and ByteSize not supported yet'
             )
-        elif isinstance(other, ByteSize):
-            return self.amount < other.amount
-        else:
-            return type(other)(self.amount) < other
+        if isinstance(other, ByteSize):
+            other = other.num_bytes
+        return self.num_bytes < other
 
     def __gt__(self, other):
         if isinstance(other, str):
             raise NotImplementedError(
                 'Comparison between string and ByteSize not supported yet'
             )
-        elif isinstance(other, ByteSize):
-            return self.amount > other.amount
-        else:
-            return type(other)(self.amount) > other
+        if isinstance(other, ByteSize):
+            other = other.num_bytes
+        return self.num_bytes > other
 
 
 def size(bytes, system=traditional):
