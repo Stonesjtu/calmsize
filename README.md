@@ -1,6 +1,6 @@
 calmsize
 ==============
-[![Build Status](https://travis-ci.com/Stonesjtu/calmsize.svg?token=vyTdxHbi1PCRzV6disHp&branch=master)](https://travis-ci.com/Stonesjtu/calmsize)
+[![Tests](https://github.com/Stonesjtu/calmsize/actions/workflows/tests.yml/badge.svg)](https://github.com/Stonesjtu/calmsize/actions/workflows/tests.yml)
 ![PyPI](https://img.shields.io/pypi/v/calmsize.svg)
 [![PyPI download month](https://img.shields.io/pypi/dm/calmsize.svg)](https://pypi.python.org/pypi/calmsize/)
 
@@ -14,58 +14,60 @@ the great work of Martijn Faassen, Startifact.
 
 ### Intro
 
-calmsize a simple Python library that can take a number of bytes and
-returns a human-readable string with the size in it, in kilobytes (K),
-megabytes (M), etc.
+`size()` takes a byte count and returns a `ByteSize` object. Convert it
+with `str()` or format it to display the size in kilobytes (K),
+megabytes (M), or other units.
 
 The default system it uses is "traditional", where multipliers of 1024
 increase the unit size::
 
-```ipython
->>> from calmsize import size, ByteSize
->>> size(1024)
+```pycon
+>>> from calmsize import size
+>>> str(size(1024))
 '1K'
->>> size(-1024)
+>>> str(size(-1024))
 '-1K'
 >>> '{:.2f}'.format(size(-1024))
 '-1.00K'
+
 ```
 
 An alternative, slightly more verbose system::
 
-```ipython
+```pycon
 >>> from calmsize import alternative
->>> size(1, system=alternative)
+>>> str(size(1, system=alternative))
 '1 byte'
->>> size(10, system=alternative)
+>>> str(size(10, system=alternative))
 '10 bytes'
->>> size(1024, system=alternative)
+>>> str(size(1024, system=alternative))
 '1 KB'
+
 ```
 
 A verbose system::
 
-```ipython
+```pycon
 >>> from calmsize import verbose
->>> size(10, system=verbose)
+>>> str(size(10, system=verbose))
 '10 bytes'
->>> size(1024, system=verbose)
+>>> str(size(1024, system=verbose))
 '1 kilobyte'
->>> size(2000, system=verbose)
-'1 kilobyte'
->>> size(3000, system=verbose)
+>>> str(size(2048, system=verbose))
 '2 kilobytes'
->>> size(1024 * 1024, system=verbose)
+>>> str(size(1024 * 1024, system=verbose))
 '1 megabyte'
->>> size(1024 * 1024 * 3, system=verbose)
+>>> str(size(1024 * 1024 * 3, system=verbose))
 '3 megabytes'
+
 ```
 
 You can also use the SI system, where multipliers of 1000 increase the unit
 size::
 
-```ipython
+```pycon
 >>> from calmsize import si
->>> size(1000, system=si)
+>>> str(size(1000, system=si))
 '1K'
+
 ```

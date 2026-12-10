@@ -1,7 +1,11 @@
-import unittest, doctest
+import doctest
 
-def test_suite():
-    return unittest.TestSuite((
-            doctest.DocFileSuite('../README.md'),
-            #doctest.DocTestSuite('../calmsize/calmsize'),
-        ))
+import calmsize.calmsize
+
+
+def test_readme_examples():
+    doctest.testfile('../README.md', raise_on_error=True)
+
+
+def test_size_examples():
+    doctest.testmod(calmsize.calmsize, raise_on_error=True)
