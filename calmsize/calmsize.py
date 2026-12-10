@@ -97,53 +97,50 @@ class ByteSize():
     def __eq__(self, other):
         if isinstance(other, str):
             return str(self) == other
-        elif isinstance(other, ByteSize):
-            return self.amount == other.amount
-        else:
-            return type(other)(self.amount) == other
+        if isinstance(other, ByteSize):
+            other = other.num_bytes
+        return self.num_bytes == other
 
     def __lt__(self, other):
         if isinstance(other, str):
             raise NotImplementedError(
                 'Comparison between string and ByteSize not supported yet'
             )
-        elif isinstance(other, ByteSize):
-            return self.amount < other.amount
-        else:
-            return type(other)(self.amount) < other
+        if isinstance(other, ByteSize):
+            other = other.num_bytes
+        return self.num_bytes < other
 
     def __gt__(self, other):
         if isinstance(other, str):
             raise NotImplementedError(
                 'Comparison between string and ByteSize not supported yet'
             )
-        elif isinstance(other, ByteSize):
-            return self.amount > other.amount
-        else:
-            return type(other)(self.amount) > other
+        if isinstance(other, ByteSize):
+            other = other.num_bytes
+        return self.num_bytes > other
 
 
 def size(bytes, system=traditional):
-    """Human-readable file size.
+    """Return a ByteSize that can be formatted as a human-readable file size.
 
     Using the traditional system, where a factor of 1024 is used::
 
-    >>> size(10)
+    >>> str(size(10))
     '10B'
-    >>> size(100)
+    >>> str(size(100))
     '100B'
-    >>> size(2000000)
+    >>> str(size(1024 ** 2))
     '1M'
 
     Using the SI system, with a factor 1000::
 
-    >>> size(10, system=si)
+    >>> str(size(10, system=si))
     '10B'
-    >>> size(100, system=si)
+    >>> str(size(100, system=si))
     '100B'
-    >>> size(1000, system=si)
+    >>> str(size(1000, system=si))
     '1K'
-    >>> size(2000000, system=si)
+    >>> str(size(2000000, system=si))
     '2M'
 
     """
