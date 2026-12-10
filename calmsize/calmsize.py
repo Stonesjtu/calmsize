@@ -98,9 +98,9 @@ class ByteSize():
         if isinstance(other, str):
             return str(self) == other
         elif isinstance(other, ByteSize):
-            return self.amount == other.amount
+            return self.num_bytes == other.num_bytes
         else:
-            return type(other)(self.amount) == other
+            return self.num_bytes == other
 
     def __lt__(self, other):
         if isinstance(other, str):
@@ -108,9 +108,9 @@ class ByteSize():
                 'Comparison between string and ByteSize not supported yet'
             )
         elif isinstance(other, ByteSize):
-            return self.amount < other.amount
+            return self.num_bytes < other.num_bytes
         else:
-            return type(other)(self.amount) < other
+            return self.num_bytes < other
 
     def __gt__(self, other):
         if isinstance(other, str):
@@ -118,9 +118,9 @@ class ByteSize():
                 'Comparison between string and ByteSize not supported yet'
             )
         elif isinstance(other, ByteSize):
-            return self.amount > other.amount
+            return self.num_bytes > other.num_bytes
         else:
-            return type(other)(self.amount) > other
+            return self.num_bytes > other
 
 
 def size(bytes, system=traditional):
